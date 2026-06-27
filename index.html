@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Kumar — CS Engineer</title>
+  <meta name="description" content="Shubham Kumar — Apple Swift Student Challenge 2026 Global Winner. Full-stack & AI engineer, SRMIST. Building at the intersection of systems and software." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0A0A0F;
+      --surface:   #13131F;
+      --surface2:  #1C1C2E;
+      --border:    #2A2A42;
+      --text:      #F0F0F5;
+      --muted:     #8888AA;
+      --accent:    #6366F1;
+      --accent-soft: #A5B4FC;
+      --accent-glow: rgba(99,102,241,0.15);
+      --green:     #34D399;
+      --amber:     #FBBF24;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 1.1rem; color: var(--text);
+      text-decoration: none; letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500; color: var(--muted);
+      text-decoration: none; transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 3rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-inner { max-width: 900px; margin: 0 auto; width: 100%; }
+
+    /* Signal waveform — the signature element */
+    .waveform {
+      position: absolute; right: -40px; top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.07; pointer-events: none;
+      width: 600px;
+    }
+    .waveform path {
+      stroke: var(--accent);
+      stroke-width: 1.5;
+      fill: none;
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: drawWave 3s ease forwards 0.5s;
+    }
+    @keyframes drawWave {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem; color: var(--accent);
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700; line-height: 1.0;
+      letter-spacing: -0.04em; color: var(--text);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.6s ease forwards 0.35s;
+    }
+    .hero-name .accent { color: var(--accent); }
+    .hero-desc {
+      font-size: 1.15rem; color: var(--muted);
+      max-width: 560px; line-height: 1.7;
+      margin-bottom: 3rem;
+      opacity: 0; animation: fadeUp 0.6s ease forwards 0.5s;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 500; }
+
+    .hero-wins {
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+      margin-bottom: 3rem;
+      opacity: 0; animation: fadeUp 0.6s ease forwards 0.65s;
+    }
+    .win-badge {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.875rem 1.25rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .win-badge:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .win-icon { font-size: 1.5rem; }
+    .win-text { display: flex; flex-direction: column; }
+    .win-label { font-size: 0.7rem; font-family: var(--font-mono); color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
+    .win-title { font-size: 0.875rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.6s ease forwards 0.8s;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent); color: #fff;
+      padding: 0.8rem 1.75rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.8rem 1.75rem; border-radius: 8px;
+      font-weight: 500; font-size: 0.9rem; text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent-soft); transform: translateY(-1px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 3rem; }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem; color: var(--accent);
+      letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700; letter-spacing: -0.03em;
+      color: var(--text); margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { border-top: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .about-text { color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    .about-text p + p { margin-top: 1rem; }
+    .about-text strong { color: var(--text); }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+    }
+    .stat-number { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
+    .skill-group {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color 0.3s;
+    }
+    .skill-group:hover { border-color: var(--accent); }
+    .skill-group-label {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--accent); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 0.875rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.75rem; font-weight: 500;
+      background: var(--surface2); color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.625rem; border-radius: 4px;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { border-top: 1px solid var(--border); }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 2rem; padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-date {
+      font-family: var(--font-mono); font-size: 0.78rem;
+      color: var(--muted); padding-top: 0.15rem; line-height: 1.5;
+    }
+    .timeline-date .company { color: var(--text); font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 0.3rem; }
+    .timeline-role { font-size: 0.8rem; color: var(--accent-soft); margin-bottom: 0.25rem; display: block; }
+    .timeline-content h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.75rem; }
+    .timeline-content ul { list-style: none; padding: 0; }
+    .timeline-content li {
+      font-size: 0.9rem; color: var(--muted); line-height: 1.7;
+      padding-left: 1.2rem; position: relative; margin-bottom: 0.5rem;
+    }
+    .timeline-content li::before {
+      content: '—'; position: absolute; left: 0;
+      color: var(--accent); font-size: 0.7rem; top: 0.35rem;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; }
+    .project-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.75rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--accent-glow);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .project-icon { font-size: 1.75rem; }
+    .project-links { display: flex; gap: 0.5rem; }
+    .project-link {
+      font-size: 0.75rem; font-family: var(--font-mono);
+      color: var(--muted); text-decoration: none;
+      border: 1px solid var(--border); border-radius: 4px;
+      padding: 0.2rem 0.5rem; transition: color 0.2s, border-color 0.2s;
+    }
+    .project-link:hover { color: var(--accent-soft); border-color: var(--accent); }
+    .project-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.7rem; font-family: var(--font-mono);
+      background: rgba(251,191,36,0.1); color: var(--amber);
+      border: 1px solid rgba(251,191,36,0.25);
+      padding: 0.2rem 0.6rem; border-radius: 4px;
+      width: fit-content;
+    }
+    .project-badge.green { background: rgba(52,211,153,0.1); color: var(--green); border-color: rgba(52,211,153,0.25); }
+    .project-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--text); }
+    .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.65; flex: 1; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .project-stack span {
+      font-size: 0.7rem; font-family: var(--font-mono);
+      color: var(--accent-soft); background: var(--accent-glow);
+      border: 1px solid rgba(99,102,241,0.2);
+      padding: 0.2rem 0.5rem; border-radius: 4px;
+    }
+
+    /* ── PUBLICATIONS ── */
+    #publications { border-top: 1px solid var(--border); }
+    .pub-list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .pub-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.75rem;
+      display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start;
+    }
+    .pub-type {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      color: var(--accent); letter-spacing: 0.08em;
+      text-transform: uppercase; writing-mode: vertical-lr;
+      transform: rotate(180deg); align-self: center;
+    }
+    .pub-title { font-family: var(--font-display); font-size: 0.975rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+    .pub-venue { font-size: 0.825rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .pub-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-soft); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--surface); border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    #contact .section-inner { max-width: 640px; }
+    .contact-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700; letter-spacing: -0.03em;
+      color: var(--text); margin-bottom: 1rem; line-height: 1.1;
+    }
+    .contact-sub { color: var(--muted); font-size: 1rem; margin-bottom: 2.5rem; line-height: 1.7; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.75rem 1.5rem; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 500; text-decoration: none;
+      border: 1px solid var(--border); color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); background: var(--accent-glow); }
+    .contact-link svg { width: 18px; height: 18px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 3rem; text-align: center;
+      font-size: 0.8rem; color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .timeline-date { display: flex; flex-direction: column; }
+      .waveform { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">SK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Signature: Signal waveform referencing DhruvX-PNT RTL-SDR work -->
+  <svg class="waveform" viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0,150 L40,150 L50,80 L60,220 L70,60 L80,240 L90,100 L100,180 L110,130 L120,170
+             L135,150 L160,150 L170,50 L180,250 L190,90 L200,210 L210,120 L220,180
+             L235,150 L260,150 L268,70 L276,230 L284,85 L292,215 L300,110 L308,190
+             L320,150 L360,150 L368,95 L376,205 L384,75 L392,225 L400,140 L408,160
+             L420,150 L460,150 L468,60 L476,240 L484,100 L492,200 L500,130 L508,170
+             L520,150 L560,150"/>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">// shubham kumar · engineer</p>
+    <h1 class="hero-name">Building things<br>that <span class="accent">actually work.</span></h1>
+    <p class="hero-desc">
+      Final-year CS student at SRMIST (CGPA <strong>9.50</strong>).
+      I build AI-integrated systems, full-stack products, and hardware-level signal processing pipelines.
+      <strong>Apple Global Winner</strong> · <strong>National Winner, Ministry of Defence</strong>.
+    </p>
+
+    <div class="hero-wins">
+      <div class="win-badge">
+        <span class="win-icon">🏆</span>
+        <div class="win-text">
+          <span class="win-label">Apple · Mar 2026</span>
+          <span class="win-title">Swift Student Challenge<br>Global Winner</span>
+        </div>
+      </div>
+      <div class="win-badge">
+        <span class="win-icon">🛰️</span>
+        <div class="win-text">
+          <span class="win-label">SIH 2025 · Ministry of Defence</span>
+          <span class="win-title">Smart India Hackathon<br>National Winner</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="mailto:shubhamkr.srmist@gmail.com" class="btn-primary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Get in touch
+      </a>
+      <a href="https://github.com/shubhamkr790" target="_blank" rel="noopener" class="btn-secondary">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/shubhamkr790" target="_blank" rel="noopener" class="btn-secondary">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">// about</p>
+    <h2 class="section-title reveal">The builder's brief.</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a final-year Computer Science student at <strong>SRMIST Tiruchirappalli</strong>, graduating in 2027 with a CGPA of 9.50. I build things across the stack — from FastAPI backends and React frontends to SwiftUI iOS apps and embedded signal processing pipelines on Raspberry Pi.</p>
+        <p>My work sits at the intersection of <strong>AI-integrated systems</strong> and <strong>production engineering</strong>. I've shipped tools using the Anthropic and Gemini APIs, published ML research on hybrid deep learning architectures, and won national-level competitions in both software and hardware.</p>
+        <p>I'm the President of <strong>Robothinkers Club</strong> at SRMIST — grew it from zero to 60+ members, running workshops on full-stack development, AI/ML, and IoT every semester.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <div class="stat-number">9.50</div>
+          <div class="stat-label">CGPA / 10.0 · B.Tech CS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2×</div>
+          <div class="stat-label">National-level competition winner</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">60+</div>
+          <div class="stat-label">Club members grown from zero</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Internships across full-stack & research</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">// stack</p>
+    <h2 class="section-title reveal">What I build with.</h2>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <div class="skill-group-label">Languages</div>
+        <div class="skill-tags">
+          <span class="tag">Python</span><span class="tag">TypeScript</span>
+          <span class="tag">JavaScript</span><span class="tag">C/C++</span>
+          <span class="tag">SQL</span><span class="tag">Bash</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">AI / ML</div>
+        <div class="skill-tags">
+          <span class="tag">Anthropic API</span><span class="tag">Gemini API</span>
+          <span class="tag">LangChain</span><span class="tag">RAG</span>
+          <span class="tag">Conv-LSTM</span><span class="tag">Transformers</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Backend</div>
+        <div class="skill-tags">
+          <span class="tag">FastAPI</span><span class="tag">Node.js</span>
+          <span class="tag">Express</span><span class="tag">REST APIs</span>
+          <span class="tag">JWT</span><span class="tag">RBAC</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Frontend</div>
+        <div class="skill-tags">
+          <span class="tag">React</span><span class="tag">Next.js</span>
+          <span class="tag">SwiftUI</span><span class="tag">TailwindCSS</span>
+          <span class="tag">React Native</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Data & Cloud</div>
+        <div class="skill-tags">
+          <span class="tag">PostgreSQL</span><span class="tag">MongoDB</span>
+          <span class="tag">Supabase</span><span class="tag">Docker</span>
+          <span class="tag">AWS S3</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Security</div>
+        <div class="skill-tags">
+          <span class="tag">JWT Auth</span><span class="tag">bcrypt</span>
+          <span class="tag">2FA</span><span class="tag">Smart Contracts</span>
+          <span class="tag">Cryptography</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">// experience</p>
+    <h2 class="section-title reveal">Where I've worked.</h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-date">
+          <span class="company">Whupps</span>
+          <span class="timeline-role">Full Stack Dev Intern</span>
+          Sep – Nov 2025 · Remote
+        </div>
+        <div class="timeline-content">
+          <ul>
+            <li>Converted Figma designs into 18+ responsive React/TypeScript components on a gamified 3D web platform using TailwindCSS.</li>
+            <li>Optimised performance via lazy loading and code splitting — reduced page load by ~30%.</li>
+            <li>Debugged rendering pipelines and onboarding flows; collaborated on WalletConnect integration.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">
+          <span class="company">Xperiora Consultancy</span>
+          <span class="timeline-role">Full Stack Dev Intern</span>
+          May – Jul 2025 · Remote
+        </div>
+        <div class="timeline-content">
+          <ul>
+            <li>Built a Next.js/TypeScript e-commerce platform; cut merchant fees from 3–5% to 0.25% via decentralised payment gateways.</li>
+            <li>Designed real-time analytics dashboard with 2FA, blockchain explorer, and live token insights.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">
+          <span class="company">NIT Tiruchirappalli</span>
+          <span class="timeline-role">Research Intern · Cryptography</span>
+          May – Jun 2025
+        </div>
+        <div class="timeline-content">
+          <ul>
+            <li>Reviewed literature on smart contract attack vectors — re-entrancy, front-running, and access control vulnerabilities.</li>
+            <li>Built and documented a proof-of-concept DApp in Solidity/Hardhat; contributed to technical research reporting.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">// projects</p>
+    <h2 class="section-title reveal">Things I've shipped.</h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🏆</span>
+          <div class="project-links">
+            <a href="https://github.com/shubhamkr790/SoulNote" target="_blank" rel="noopener" class="project-link">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="project-badge">⭐ Apple Global Winner · 2026</div>
+        <div class="project-title">SoulNote</div>
+        <div class="project-desc">Digital Heritage Vault iOS app — preserves and relives memories through immersive AR layers. Built with ARKit and Claude API for AI-generated contextual narratives. Selected by Apple from thousands of global submissions.</div>
+        <div class="project-stack">
+          <span>SwiftUI</span><span>ARKit</span><span>CoreData</span><span>Anthropic API</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🛰️</span>
+          <div class="project-links">
+            <a href="https://github.com/shubhamkr790/LEO_PNT" target="_blank" rel="noopener" class="project-link">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="project-badge">⭐ SIH 2025 National Winner</div>
+        <div class="project-title">DhruvX-PNT</div>
+        <div class="project-desc">GNSS-independent positioning system using Iridium LEO satellite Doppler signals and Extended Kalman Filter. Achieves sub-metre accuracy without GPS — built for GPS-denied and GPS-spoofed environments.</div>
+        <div class="project-stack">
+          <span>Python</span><span>RTL-SDR</span><span>Raspberry Pi</span><span>EKF</span><span>Skyfield</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🎫</span>
+          <div class="project-links">
+            <a href="https://github.com/shubhamkr790/AI-Support-Ticket-Management-System" target="_blank" rel="noopener" class="project-link">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="project-badge green">Full Stack · AI</div>
+        <div class="project-title">AI Ticket System</div>
+        <div class="project-desc">Production-grade support ticket platform with FastAPI REST APIs, JWT + bcrypt + RBAC auth, and Gemini AI auto-classification. React frontend with protected routes, auth context, and admin dashboard.</div>
+        <div class="project-stack">
+          <span>FastAPI</span><span>PostgreSQL</span><span>React</span><span>Gemini AI</span><span>JWT</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🤖</span>
+          <div class="project-links">
+            <a href="https://github.com/shubhamkr790" target="_blank" rel="noopener" class="project-link">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="project-badge green">LLM · Automation</div>
+        <div class="project-title">YouTube Q&A Bot</div>
+        <div class="project-desc">Telegram bot that fetches YouTube transcripts and generates structured summaries, timestamps, and multilingual Q&A via Claude API. Proportional sampling for long videos, slash command interface, JSON structured outputs.</div>
+        <div class="project-stack">
+          <span>Python</span><span>Anthropic API</span><span>Telegram API</span><span>MCP</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🌱</span>
+          <div class="project-links"></div>
+        </div>
+        <div class="project-badge green">Research · Published</div>
+        <div class="project-title">SoilFormer</div>
+        <div class="project-desc">Hybrid Conv-LSTM + Transformer architecture for soil microbiome health prediction from time-series sensor data. Published at ICSIET 2026 (peer-reviewed). Trained and validated on real-world agricultural datasets.</div>
+        <div class="project-stack">
+          <span>Python</span><span>Conv-LSTM</span><span>Transformer</span><span>Sensor Data</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🔗</span>
+          <div class="project-links">
+            <a href="https://github.com/shubhamkr790" target="_blank" rel="noopener" class="project-link">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="project-badge green">Security · Blockchain</div>
+        <div class="project-title">ForensicChain</div>
+        <div class="project-desc">Hyperledger Fabric platform for tamper-proof digital evidence chain of custody. Permissioned ledger with RBAC separating law enforcement, courts, and forensic labs. Built for MeitY/C-DAC Blockchain India Challenge.</div>
+        <div class="project-stack">
+          <span>Hyperledger Fabric</span><span>Node.js</span><span>React</span><span>RBAC</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">// research</p>
+    <h2 class="section-title reveal">Published work.</h2>
+    <div class="pub-list">
+      <div class="pub-card reveal">
+        <div class="pub-type">Paper</div>
+        <div>
+          <div class="pub-title">SoilFormer: Soil Microbiome Health Prediction using Deep Learning and Sensor-Driven Smart Farming</div>
+          <div class="pub-venue">International Conference on Smart Innovations in Engineering & Technology (ICSIET 2026) · NPR College of Engineering and Technology, Tamil Nadu</div>
+          <div class="pub-meta">ISBN: 978-93-5810-475-2 · Paper ID: CSE 064 · Peer Reviewed · Apr 2026</div>
+        </div>
+      </div>
+      <div class="pub-card reveal">
+        <div class="pub-type">Chapter</div>
+        <div>
+          <div class="pub-title">Smart Computing in STEM Education: Transforming Learning with Computational Intelligence</div>
+          <div class="pub-venue">In: Innovations and Insights in Technology Enhanced Education — Scopus-indexed edited volume · Nova Science Publishers</div>
+          <div class="pub-meta">Provisionally accepted Nov 2025 · Full manuscript submitted Nov 20, 2025 · Final acceptance pending reviewer approval</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <h2 class="contact-headline reveal">Let's build<br>something.</h2>
+    <p class="contact-sub reveal">I'm actively looking for internship opportunities in AI/ML engineering, full-stack development, and application security. If you're building something interesting, I want to hear about it.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:shubhamkr.srmist@gmail.com" class="contact-link">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        shubhamkr.srmist@gmail.com
+      </a>
+      <a href="https://github.com/shubhamkr790" target="_blank" rel="noopener" class="contact-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/shubhamkr790" target="_blank" rel="noopener" class="contact-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Shubham Kumar · SRMIST '27 · Built with intent, not a template.</span>
+</footer>
+
+<script>
+  // Intersection observer for scroll reveals
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
